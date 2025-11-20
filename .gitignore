@@ -1,0 +1,20 @@
+# Thư mục build của Maven
+/target/
+
+# Log files
+*.log
+*.log.*
+
+# IDE files (IntelliJ)
+.idea/
+*.iml
+*.iws
+
+# IDE files (Eclipse)
+.classpath
+.project
+.settings/
+
+# OS files (macOS/Windows)
+.DS_Store
+Thumbs.db
