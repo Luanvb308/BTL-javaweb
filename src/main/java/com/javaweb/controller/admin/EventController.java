@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -114,5 +115,24 @@ public class EventController {
             mav.addObject(SystemConstant.ALERT, messageMap.get(SystemConstant.ALERT));
             mav.addObject(SystemConstant.MESSAGE_RESPONSE, messageMap.get(SystemConstant.MESSAGE_RESPONSE));
         }
+    }
+
+
+
+    @GetMapping("/trang-chu/tim-kiem")
+    public ModelAndView searchEvents(@RequestParam(value = "keyword", required = false) String keyword) {
+
+        // ĐỔI TÊN VIEW TỪ "web/home" THÀNH "web/search-result"
+        ModelAndView mav = new ModelAndView("web/search-result");
+
+        List<EventDTO> resultList = new ArrayList<>();
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            resultList = eventService.searchByKeyword(keyword.trim());
+        }
+
+        mav.addObject("newestEvents", resultList);
+        mav.addObject("currentKeyword", keyword);
+
+        return mav;
     }
 }

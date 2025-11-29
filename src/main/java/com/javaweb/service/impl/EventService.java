@@ -137,36 +137,7 @@ public class EventService implements IEventService {
 
 
 
-//    @Override
-//    public List<EventDTO> searchByPrice(BigDecimal price) {
-//        // Giả định: Tìm kiếm các sự kiện có giá Tối thiểu (MinPrice) bằng với giá truyền vào
-//        // (Bạn cần phải cập nhật EventRepository để có phương thức findByMinPrice)
-//        // return eventRepository.findByMinPrice(price)
-//        //         .stream()
-//        //         .map(eventConverter::toDTO)
-//        //         .collect(Collectors.toList());
-//
-//        // Hiện tại, tôi giữ nguyên cấu trúc cũ nếu bạn không muốn thay đổi EventRepository
-//        // Nhưng nếu EventRepository không có findByPrice, nó sẽ lỗi.
-//        // Tốt nhất là loại bỏ hoặc định nghĩa lại logic tìm kiếm theo khoảng giá.
-//        // Tôi sẽ trả về danh sách trống và bạn cần cập nhật EventRepository nếu muốn sử dụng.
-//        return eventRepository.findByMinPrice(price) // Giả định EventRepository có phương thức này
-//                .stream()
-//                .map(eventConverter::toDTO)
-//                .collect(Collectors.toList());
-//    }
-//
-//    @Override
-//    public List<EventDTO> searchAbove1m() {
-//        // Thay đổi logic: Tìm kiếm các sự kiện có MinPrice > 1,000,000
-//        BigDecimal priceThreshold = new BigDecimal("1000000");
-//
-//        // Bạn cần phải cập nhật EventRepository để có phương thức findByMinPriceGreaterThan
-//        return eventRepository.findByMinPriceGreaterThan(priceThreshold)
-//                .stream()
-//                .map(eventConverter::toDTO)
-//                .collect(Collectors.toList());
-//    }
+
 
     @Override
     public long countTotalItems() {

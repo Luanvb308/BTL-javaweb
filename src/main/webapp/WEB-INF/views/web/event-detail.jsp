@@ -201,7 +201,7 @@
 
         <!-- Nếu CHƯA đăng nhập -->
         <c:if test="${pageContext.request.userPrincipal == null}">
-            <a href="/login">
+            <a href="<c:url value='/login'/>">
                 <button class="buy-button">
                     Đăng nhập để mua vé
                 </button>
@@ -210,7 +210,7 @@
 
         <!-- Nếu ĐÃ đăng nhập -->
         <c:if test="${pageContext.request.userPrincipal != null}">
-            <a href="/thanh-toan">
+            <a  href="<c:url value='/event-${eventDetail.id}/ticket-type-list'/>">
                 <button class="buy-button">
                     Mua ngay
                 </button>

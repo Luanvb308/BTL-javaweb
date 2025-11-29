@@ -45,7 +45,7 @@
                 <td>${event.minPrice}</td>
                 <td>${event.maxPrice}</td>
                 <td>
-                  <a href="<c:url value='/admin/event-${event.id}/ticket-type-list'/>" class="btn btn-info btn-sm">
+                  <a href="<c:url value='/admin/event-${event.id}'/>" class="btn btn-info btn-sm">
                     <i class="ace-icon fa fa-eye"></i> DS loại vé
                   </a>
                   <a href="<c:url value='/admin/event-edit-${event.id}'/>" class="btn btn-info btn-sm">

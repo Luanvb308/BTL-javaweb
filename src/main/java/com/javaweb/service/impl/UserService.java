@@ -38,14 +38,14 @@ public class UserService implements IUserService {
     @Autowired
     private UserConverter userConverter;
 
-
-
     @Override
+    @Transactional // SỬA: Thêm Transactional để tránh lỗi Lazy Loading khi convert
     public UserDTO findOneByUserNameAndStatus(String name, int status) {
         return userConverter.convertToDto(userRepository.findOneByUserNameAndStatus(name, status));
     }
 
     @Override
+    @Transactional // SỬA: Thêm Transactional
     public List<UserDTO> getUsers(String searchValue, Pageable pageable) {
         Page<UserEntity> users = null;
         if (StringUtils.isNotBlank(searchValue)) {
@@ -57,21 +57,25 @@ public class UserService implements IUserService {
         List<UserDTO> result = new ArrayList<>();
         for (UserEntity userEntity : newsEntities) {
             UserDTO userDTO = userConverter.convertToDto(userEntity);
-            userDTO.setRoleCode(userEntity.getRoles().get(0).getCode());
+            // Kiểm tra null để tránh lỗi IndexOutOfBoundsException
+            if (userEntity.getRoles() != null && !userEntity.getRoles().isEmpty()) {
+                userDTO.setRoleCode(userEntity.getRoles().get(0).getCode());
+            }
             result.add(userDTO);
         }
         return result;
     }
 
-
-
     @Override
+    @Transactional // SỬA: Thêm Transactional
     public List<UserDTO> getAllUsers(Pageable pageable) {
         List<UserEntity> userEntities = userRepository.getAllUsers(pageable);
         List<UserDTO> results = new ArrayList<>();
         for (UserEntity userEntity : userEntities) {
             UserDTO userDTO = userConverter.convertToDto(userEntity);
-            userDTO.setRoleCode(userEntity.getRoles().get(0).getCode());
+            if (userEntity.getRoles() != null && !userEntity.getRoles().isEmpty()) {
+                userDTO.setRoleCode(userEntity.getRoles().get(0).getCode());
+            }
             results.add(userDTO);
         }
         return results;
@@ -81,8 +85,6 @@ public class UserService implements IUserService {
     public int countTotalItems() {
         return userRepository.countTotalItem();
     }
-
-
 
     @Override
     public int getTotalItems(String searchValue) {
@@ -96,15 +98,18 @@ public class UserService implements IUserService {
     }
 
     @Override
+    @Transactional // SỬA: Thêm Transactional
     public UserDTO findOneByUserName(String userName) {
         UserEntity userEntity = userRepository.findOneByUserName(userName);
-        UserDTO userDTO = userConverter.convertToDto(userEntity);
-        return userDTO;
+        return userConverter.convertToDto(userEntity);
     }
 
     @Override
+    @Transactional // SỬA: Thêm Transactional
     public UserDTO findUserById(long id) {
-        UserEntity entity = userRepository.findById(id).get();
+        UserEntity entity = userRepository.findById(id).orElse(null); // Dùng orElse để tránh lỗi nếu không tìm thấy
+        if(entity == null) return null;
+
         List<RoleEntity> roles = entity.getRoles();
         UserDTO dto = userConverter.convertToDto(entity);
         roles.forEach(item -> {

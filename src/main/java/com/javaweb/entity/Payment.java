@@ -24,6 +24,9 @@ public class Payment {
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
+    @Column(name = "email", nullable = false)
+    private String email;   // ⭐ Email nhận thông tin thanh toán
+
     @Column(name = "amount", nullable = false)
     private BigDecimal amount;
 
@@ -31,7 +34,7 @@ public class Payment {
     private String status; // PAID, PENDING, CANCELLED
 
     @Column(name = "method")
-    private String method; // ví dụ: CARD, CASH, PAYPAL
+    private String method; // CARD, CASH, PAYPAL
 
     @Column(name = "payment_date")
     private Date paymentDate;
@@ -67,6 +70,14 @@ public class Payment {
 
     public void setUserId(Long userId) {
         this.userId = userId;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public BigDecimal getAmount() {

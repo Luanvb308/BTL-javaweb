@@ -26,7 +26,7 @@ public class TicketController {
 
     // --- 1. HIỂN THỊ DANH SÁCH (READ) ---
     // Hiển thị danh sách Loại Vé thuộc một Event cụ thể
-    @RequestMapping(value = "/admin/event-{eventId}/ticket-type-list", method = RequestMethod.GET)
+    @RequestMapping(value = "/admin/event-{eventId}", method = RequestMethod.GET)
     public ModelAndView listTicketTypes(@PathVariable("eventId") Long eventId,
                                         @ModelAttribute(SystemConstant.MODEL) TicketTypeDTO model,
                                         HttpServletRequest request) {
@@ -122,6 +122,9 @@ public class TicketController {
         // Chuyển hướng về trang danh sách của Event đó
         return "redirect:/admin/event-" + eventId + "/ticket-type-list?message=deleteSuccess";
     }
+
+
+
 
     // --- UTILITY METHODS ---
 

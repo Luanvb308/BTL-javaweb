@@ -65,11 +65,11 @@ public class HomeController {
 
 
 
-	@RequestMapping(value = "/login", method = RequestMethod.GET)
-	public ModelAndView login() {
-		ModelAndView mav = new ModelAndView("login");
-		return mav;
+	@GetMapping("/login")
+	public ModelAndView loginPage() {
+		return new ModelAndView("login");
 	}
+
 
 	@RequestMapping(value = "/access-denied", method = RequestMethod.GET)
 	public ModelAndView accessDenied() {
@@ -82,6 +82,6 @@ public class HomeController {
 		if (auth != null) {
 			new SecurityContextLogoutHandler().logout(request, response, auth);
 		}
-		return new ModelAndView("redirect:/trang-chu");
+		return new ModelAndView("redirect:/trang-chu/0");
 	}
 }

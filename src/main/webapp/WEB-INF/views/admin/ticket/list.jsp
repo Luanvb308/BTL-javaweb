@@ -5,14 +5,16 @@
 <div class="main-content">
   <div class="main-content-inner">
 
-    <!-- Breadcrumb -->
     <div class="breadcrumbs ace-save-state" id="breadcrumbs">
       <ul class="breadcrumb">
         <li>
           <i class="ace-icon fa fa-home home-icon"></i>
           <a href="#">Trang chủ</a>
         </li>
-        <li class="active">Danh sách loại vé</li>
+        <li>
+          <a href="<c:url value='/admin/event-list'/>">Danh sách sự kiện</a>
+        </li>
+        <li class="active">Loại vé của sự kiện #${model.eventId}</li>
       </ul>
     </div>
 
@@ -26,20 +28,13 @@
             <i class="ace-icon fa fa-plus"></i> Thêm loại vé
           </a>
 
-          <!-- Thông báo -->
-          <c:if test="${not empty alert}">
-            <div class="alert alert-${alert}">
-                ${messageResponse}
-            </div>
-          </c:if>
-
           <!-- Bảng danh sách loại vé -->
-          <table class="table table-bordered table-hover">
+          <table class="table table-striped table-bordered table-hover">
             <thead>
             <tr>
               <th>ID</th>
               <th>Tên loại vé</th>
-              <th>Giá (VNĐ)</th>
+              <th>Giá</th>
               <th>Số lượng</th>
               <th>Hành động</th>
             </tr>
@@ -51,37 +46,30 @@
                 <td>${ticket.id}</td>
                 <td>${ticket.name}</td>
                 <td>
-                  <fmt:formatNumber value="${ticket.price}" type="number"/>
+                  <fmt:formatNumber value="${ticket.price}" pattern="#,###"/> đ
                 </td>
                 <td>${ticket.quantity}</td>
 
                 <td>
-                  <!-- Nút xem danh sách vé -->
-                  <a href="<c:url value='/admin/ticket-type-edit-${ticket.id}'/>"
+                  <!-- Sửa -->
+                  <a href="<c:url value='/admin/ticket-type-edit-${ticket.id}?eventId=${model.eventId}'/>"
                      class="btn btn-info btn-sm">
                     <i class="ace-icon fa fa-pencil"></i> Sửa
                   </a>
 
+                  <!-- Xóa -->
                   <a href="<c:url value='/admin/ticket-type-delete-${ticket.id}?eventId=${model.eventId}'/>"
                      class="btn btn-danger btn-sm"
-                     onclick="return confirm('Bạn chắc chắn muốn xóa loại vé này?');">
+                     onclick="return confirm('Bạn có chắc muốn xóa loại vé này không?');">
                     <i class="ace-icon fa fa-trash"></i> Xóa
                   </a>
                 </td>
               </tr>
             </c:forEach>
-
-            <!-- Nếu không có dữ liệu -->
-            <c:if test="${empty model.listResult}">
-              <tr>
-                <td colspan="5" style="text-align:center;">Không có loại vé nào.</td>
-              </tr>
-            </c:if>
-
             </tbody>
           </table>
 
-          <!-- Phân trang (nếu cần) -->
+          <!-- Phân trang (nếu có DisplayTagUtils hỗ trợ) -->
           <c:if test="${model.totalPages > 1}">
             <ul class="pagination">
 
@@ -90,7 +78,7 @@
                 <a href="<c:url value='/admin/event-${model.eventId}/ticket-type-list?page=${model.page - 1}'/>">«</a>
               </li>
 
-              <!-- Page numbers -->
+              <!-- Numbered pages -->
               <c:forEach var="i" begin="1" end="${model.totalPages}">
                 <li class="${i == model.page ? 'active' : ''}">
                   <a href="<c:url value='/admin/event-${model.eventId}/ticket-type-list?page=${i}'/>">${i}</a>

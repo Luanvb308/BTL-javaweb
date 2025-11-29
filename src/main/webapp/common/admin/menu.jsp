@@ -92,22 +92,14 @@
 
         <li class="">
             <a href="#" class="dropdown-toggle">
-                <i ></i> <span class="menu-text"> Báo cáo thống kê </span>
+                <i ></i> <span class="menu-text">Báo cáo thống kê</span>
                 <b class="arrow fa fa-angle-down"></b>
             </a>
             <b class="arrow"></b>
             <ul class="submenu">
                 <li class="">
-                    <a href='<c:url value='/admin/'/>'>
-                        <i class="menu-icon fa fa-caret-right"></i>
+                    <a href='<c:url value="/admin/revenue"/>'> <i class="menu-icon fa fa-caret-right"></i>
                         Thống kê doanh thu
-                    </a>
-                    <b class="arrow"></b>
-                </li>
-                <li class="">
-                    <a href='<c:url value='/admin/'/>'>
-                        <i class="menu-icon fa fa-caret-right"></i>
-                        Thống kê số vé
                     </a>
                     <b class="arrow"></b>
                 </li>

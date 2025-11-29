@@ -12,39 +12,38 @@ import java.util.List;
 
 @Repository
 public class UserRepositoryImpl implements UserRepositoryCustom {
-	
+
 	@PersistenceContext
 	private EntityManager entityManager;
 
 	@Override
 	public List<UserEntity> findByRole(String roleCode) {
-		//JPQL
-		String sql = "FROM UserEntity";
-		Query query = entityManager.createNativeQuery(sql, UserEntity.class);
+		// SỬA: Dùng JPQL và JOIN FETCH để lấy luôn roles, tránh lỗi Lazy
+		StringBuilder sql = new StringBuilder("SELECT u FROM UserEntity u JOIN FETCH u.roles r WHERE r.code = :roleCode AND u.status = 1");
+		Query query = entityManager.createQuery(sql.toString(), UserEntity.class);
+		query.setParameter("roleCode", roleCode);
 		return query.getResultList();
 	}
 
 	@Override
 	public List<UserEntity> getAllUsers(Pageable pageable) {
+		// SỬA: Dùng JPQL thay vì Native Query để Hibernate quản lý Entity tốt hơn
+		StringBuilder sql = new StringBuilder("SELECT u FROM UserEntity u WHERE u.status = 1");
 
-		StringBuilder sql = new StringBuilder(buildQueryFilter())
-				.append(" LIMIT ").append(pageable.getPageSize()).append("\n")
-				.append(" OFFSET ").append(pageable.getOffset());
-		System.out.println("Final query: " + sql.toString());
+		Query query = entityManager.createQuery(sql.toString(), UserEntity.class);
 
-		Query query = entityManager.createNativeQuery(sql.toString(), UserEntity.class);
+		// Phân trang trong JPQL
+		query.setFirstResult((int) pageable.getOffset());
+		query.setMaxResults(pageable.getPageSize());
+
 		return query.getResultList();
 	}
 
 	@Override
 	public int countTotalItem() {
-		String sql = buildQueryFilter();
-		Query query = entityManager.createNativeQuery(sql.toString());
-		return query.getResultList().size();
-	}
-
-	private String buildQueryFilter() {
-		String sql = "SELECT * FROM user u WHERE u.status = 1";
-		return sql;
+		// SỬA: Dùng COUNT(*) để đếm, KHÔNG được load hết list ra rồi .size() (rất nặng)
+		String sql = "SELECT COUNT(u) FROM UserEntity u WHERE u.status = 1";
+		Query query = entityManager.createQuery(sql);
+		return ((Long) query.getSingleResult()).intValue();
 	}
 }

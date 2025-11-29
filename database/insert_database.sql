@@ -29,8 +29,6 @@ INSERT INTO event_types (name) VALUES
                                    ('Nightlife'),
                                    ('Livestream');
 
-
-
 INSERT INTO event (name, location, image_url, description, min_price, max_price, max_ticket, event_date, event_type_id) VALUES
                                                                                                                             ('Liveshow Sơn Tùng M-TP',
                                                                                                                              'Sân vận động Quốc gia Mỹ Đình - 1 Lê Đức Thọ, Mỹ Đình, Nam Từ Liêm, Hà Nội',
@@ -339,386 +337,440 @@ INSERT INTO event (name, location, image_url, description, min_price, max_price,
 -- Giả định ID của các sự kiện (event) chạy từ 1 đến 29 theo thứ tự đã INSERT trước đó.
 -- Bảng ticket_types có các cột: id, createddate, modifieddate, name, price, event_id
 
-INSERT INTO ticket_types (name, price, event_id) VALUES
--- 1. Liveshow Sơn Tùng M-TP (Base Price: 1,200,000)
-('Standard - S.Tùng MTP', 1200000, 1),
-('VIP Zone - S.Tùng MTP', 1800000, 1),   -- +50%
-('VVIP Backstage - S.Tùng MTP', 2400000, 1), -- +100%
-('Early Bird - S.Tùng MTP', 960000, 1),    -- -20%
-('Economy - S.Tùng MTP', 840000, 1),      -- -30%
+INSERT INTO ticket_types (name, price, event_id, quantity) VALUES
+-- 1. Liveshow Sơn Tùng M-TP
+('Standard - S.Tùng MTP', 1200000, 1, 100),
+('VIP Zone - S.Tùng MTP', 1800000, 1, 100),
+('VVIP Backstage - S.Tùng MTP', 2400000, 1, 100),
+('Early Bird - S.Tùng MTP', 960000, 1, 100),
+('Economy - S.Tùng MTP', 840000, 1, 100),
 
--- 2. Đêm nhạc Mỹ Linh (Base Price: 800,000)
-('Standard - Mỹ Linh', 800000, 2),
-('VIP Zone - Mỹ Linh', 1200000, 2),
-('VVIP Meet&Greet - Mỹ Linh', 1600000, 2),
-('Early Bird - Mỹ Linh', 640000, 2),
-('Economy - Mỹ Linh', 560000, 2),
+-- 2. Đêm nhạc Mỹ Linh
+('Standard - Mỹ Linh', 800000, 2, 100),
+('VIP Zone - Mỹ Linh', 1200000, 2, 100),
+('VVIP Meet&Greet - Mỹ Linh', 1600000, 2, 100),
+('Early Bird - Mỹ Linh', 640000, 2, 100),
+('Economy - Mỹ Linh', 560000, 2, 100),
 
--- 3. Liveshow Hoàng Thùy Linh (Base Price: 1,000,000)
-('Standard - Hoàng Thùy Linh', 1000000, 3),
-('VIP Zone - Hoàng Thùy Linh', 1500000, 3),
-('VVIP Diamond - Hoàng Thùy Linh', 2000000, 3),
-('Early Bird - Hoàng Thùy Linh', 800000, 3),
-('Economy - Hoàng Thùy Linh', 700000, 3),
+-- 3. Liveshow Hoàng Thùy Linh
+('Standard - Hoàng Thùy Linh', 1000000, 3, 100),
+('VIP Zone - Hoàng Thùy Linh', 1500000, 3, 100),
+('VVIP Diamond - Hoàng Thùy Linh', 2000000, 3, 100),
+('Early Bird - Hoàng Thùy Linh', 800000, 3, 100),
+('Economy - Hoàng Thùy Linh', 700000, 3, 100),
 
--- 4. Fan Meeting Han Sara (Base Price: 500,000)
-('Standard - Han Sara', 500000, 4),
-('VIP Zone - Han Sara', 750000, 4),
-('VVIP M&G - Han Sara', 1000000, 4),
-('Early Bird - Han Sara', 400000, 4),
-('Economy - Han Sara', 350000, 4),
+-- 4. Fan Meeting Han Sara
+('Standard - Han Sara', 500000, 4, 100),
+('VIP Zone - Han Sara', 750000, 4, 100),
+('VVIP M&G - Han Sara', 1000000, 4, 100),
+('Early Bird - Han Sara', 400000, 4, 100),
+('Economy - Han Sara', 350000, 4, 100),
 
--- 5. Fan Meeting BTS (Base Price: 1,000,000)
-('Standard - BTS', 1000000, 5),
-('VIP Zone - BTS', 1500000, 5),
-('VVIP Golden - BTS', 2000000, 5),
-('Early Bird - BTS', 800000, 5),
-('Economy - BTS', 700000, 5),
+-- 5. Fan Meeting BTS
+('Standard - BTS', 1000000, 5, 100),
+('VIP Zone - BTS', 1500000, 5, 100),
+('VVIP Golden - BTS', 2000000, 5, 100),
+('Early Bird - BTS', 800000, 5, 100),
+('Economy - BTS', 700000, 5, 100),
 
--- 6. Fan Meeting BLACKPINK (Base Price: 950,000)
-('Standard - BLACKPINK', 950000, 6),
-('VIP Zone - BLACKPINK', 1425000, 6),
-('VVIP Platinum - BLACKPINK', 1900000, 6),
-('Early Bird - BLACKPINK', 760000, 6),
-('Economy - BLACKPINK', 665000, 6),
+-- 6. Fan Meeting BLACKPINK
+('Standard - BLACKPINK', 950000, 6, 100),
+('VIP Zone - BLACKPINK', 1425000, 6, 100),
+('VVIP Platinum - BLACKPINK', 1900000, 6, 100),
+('Early Bird - BLACKPINK', 760000, 6, 100),
+('Economy - BLACKPINK', 665000, 6, 100),
 
--- 7. Merchandise Han Sara (Base Price: 300,000)
-('Standard Pass - Han Sara Merch', 300000, 7),
-('VIP Fast Pass - Han Sara Merch', 450000, 7),
-('VVIP Golden Pass - Han Sara Merch', 600000, 7),
-('Early Access - Han Sara Merch', 240000, 7),
-('Basic Pass - Han Sara Merch', 210000, 7),
+-- 7. Merchandise Han Sara
+('Standard Pass - Han Sara Merch', 300000, 7, 100),
+('VIP Fast Pass - Han Sara Merch', 450000, 7, 100),
+('VVIP Golden Pass - Han Sara Merch', 600000, 7, 100),
+('Early Access - Han Sara Merch', 240000, 7, 100),
+('Basic Pass - Han Sara Merch', 210000, 7, 100),
 
--- 8. Merchandise BTS (Base Price: 400,000)
-('Standard Pass - BTS Merch', 400000, 8),
-('VIP Fast Pass - BTS Merch', 600000, 8),
-('VVIP Golden Pass - BTS Merch', 800000, 8),
-('Early Access - BTS Merch', 320000, 8),
-('Basic Pass - BTS Merch', 280000, 8),
+-- 8. Merchandise BTS
+('Standard Pass - BTS Merch', 400000, 8, 100),
+('VIP Fast Pass - BTS Merch', 600000, 8, 100),
+('VVIP Golden Pass - BTS Merch', 800000, 8, 100),
+('Early Access - BTS Merch', 320000, 8, 100),
+('Basic Pass - BTS Merch', 280000, 8, 100),
 
--- 9. Merchandise BLACKPINK (Base Price: 350,000)
-('Standard Pass - BLACKPINK Merch', 350000, 9),
-('VIP Fast Pass - BLACKPINK Merch', 525000, 9),
-('VVIP Golden Pass - BLACKPINK Merch', 700000, 9),
-('Early Access - BLACKPINK Merch', 280000, 9),
-('Basic Pass - BLACKPINK Merch', 245000, 9),
+-- 9. Merchandise BLACKPINK
+('Standard Pass - BLACKPINK Merch', 350000, 9, 100),
+('VIP Fast Pass - BLACKPINK Merch', 525000, 9, 100),
+('VVIP Golden Pass - BLACKPINK Merch', 700000, 9, 100),
+('Early Access - BLACKPINK Merch', 280000, 9, 100),
+('Basic Pass - BLACKPINK Merch', 245000, 9, 100),
 
--- 10. Kịch bản nhạc kịch Romeo & Juliet (Base Price: 900,000)
-('Standard - R&J', 900000, 10),
-('VIP Box - R&J', 1350000, 10),
-('VVIP Royal Box - R&J', 1800000, 10),
-('Early Bird - R&J', 720000, 10),
-('Economy - R&J', 630000, 10),
+-- 10. Kịch bản nhạc kịch Romeo & Juliet
+('Standard - R&J', 900000, 10, 100),
+('VIP Box - R&J', 1350000, 10, 100),
+('VVIP Royal Box - R&J', 1800000, 10, 100),
+('Early Bird - R&J', 720000, 10, 100),
+('Economy - R&J', 630000, 10, 100),
 
--- 11. Sân khấu nghệ thuật đường phố (Base Price: 200,000)
-('Standard - Art Street', 200000, 11),
-('VIP Access - Art Street', 300000, 11),
-('VVIP Premium - Art Street', 400000, 11),
-('Early Bird - Art Street', 160000, 11),
-('Economy - Art Street', 140000, 11),
+-- 11. Sân khấu nghệ thuật đường phố
+('Standard - Art Street', 200000, 11, 100),
+('VIP Access - Art Street', 300000, 11, 100),
+('VVIP Premium - Art Street', 400000, 11, 100),
+('Early Bird - Art Street', 160000, 11, 100),
+('Economy - Art Street', 140000, 11, 100),
 
--- 12. Nhạc kịch Cinderella (Base Price: 850,000)
-('Standard - Cinderella', 850000, 12),
-('VIP Box - Cinderella', 1275000, 12),
-('VVIP Royal Box - Cinderella', 1700000, 12),
-('Early Bird - Cinderella', 680000, 12),
-('Economy - Cinderella', 595000, 12),
+-- 12. Nhạc kịch Cinderella
+('Standard - Cinderella', 850000, 12, 100),
+('VIP Box - Cinderella', 1275000, 12, 100),
+('VVIP Royal Box - Cinderella', 1700000, 12, 100),
+('Early Bird - Cinderella', 680000, 12, 100),
+('Economy - Cinderella', 595000, 12, 100),
 
--- 13. Giải bóng đá mùa đông (Base Price: 150,000)
-('Standard Stand - Football', 150000, 13),
-('VIP Box - Football', 225000, 13),
-('VVIP Lounge - Football', 300000, 13),
-('Early Bird - Football', 120000, 13),
-('Student Stand - Football', 105000, 13),
+-- 13. Giải bóng đá mùa đông
+('Standard Stand - Football', 150000, 13, 100),
+('VIP Box - Football', 225000, 13, 100),
+('VVIP Lounge - Football', 300000, 13, 100),
+('Early Bird - Football', 120000, 13, 100),
+('Student Stand - Football', 105000, 13, 100),
 
--- 14. Marathon quốc tế (Base Price: 200,000)
-('Marathon 42km', 200000, 14),
-('Half Marathon 21km', 150000, 14), -- Giá thấp hơn
-('10km Run', 100000, 14),         -- Giá thấp hơn
-('Early Bird Registration', 160000, 14),
-('Student 5km Run', 70000, 14),  -- Giá thấp hơn
+-- 14. Marathon quốc tế
+('Marathon 42km', 200000, 14, 100),
+('Half Marathon 21km', 150000, 14, 100),
+('10km Run', 100000, 14, 100),
+('Early Bird Registration', 160000, 14, 100),
+('Student 5km Run', 70000, 14, 100),
 
--- 15. Bóng rổ chuyên nghiệp (Base Price: 120,000)
-('Standard Stand - Basketball', 120000, 15),
-('VIP Side - Basketball', 180000, 15),
-('VVIP Courtside - Basketball', 240000, 15),
-('Early Bird - Basketball', 96000, 15),
-('Student Stand - Basketball', 84000, 15),
+-- 15. Bóng rổ chuyên nghiệp
+('Standard Stand - Basketball', 120000, 15, 100),
+('VIP Side - Basketball', 180000, 15, 100),
+('VVIP Courtside - Basketball', 240000, 15, 100),
+('Early Bird - Basketball', 96000, 15, 100),
+('Student Stand - Basketball', 84000, 15, 100),
 
--- 16. Hội thảo khởi nghiệp (Base Price: 0)
-('Free Ticket - Startup', 0, 16),
-('VIP Q&A - Startup', 0, 16),
-('VVIP Mentor Access - Startup', 0, 16),
-('Early Bird Seat - Startup', 0, 16),
-('Basic Seat - Startup', 0, 16),
+-- 16. Hội thảo khởi nghiệp
+('Free Ticket - Startup', 0, 16, 100),
+('VIP Q&A - Startup', 0, 16, 100),
+('VVIP Mentor Access - Startup', 0, 16, 100),
+('Early Bird Seat - Startup', 0, 16, 100),
+('Basic Seat - Startup', 0, 16, 100),
 
--- 17. Workshop cộng đồng thiết kế (Base Price: 0)
-('Free Ticket - Design', 0, 17),
-('VIP Portfolio Review - Design', 0, 17),
-('VVIP Speaker Networking - Design', 0, 17),
-('Early Bird Seat - Design', 0, 17),
-('Basic Seat - Design', 0, 17),
+-- 17. Workshop cộng đồng thiết kế
+('Free Ticket - Design', 0, 17, 100),
+('VIP Portfolio Review - Design', 0, 17, 100),
+('VVIP Speaker Networking - Design', 0, 17, 100),
+('Early Bird Seat - Design', 0, 17, 100),
+('Basic Seat - Design', 0, 17, 100),
 
--- 18. Hội thảo Marketing Online (Base Price: 0)
-('Free Ticket - Marketing', 0, 18),
-('VIP Exclusive Content - Marketing', 0, 18),
-('VVIP Speaker Access - Marketing', 0, 18),
-('Early Bird Seat - Marketing', 0, 18),
-('Basic Seat - Marketing', 0, 18),
+-- 18. Hội thảo Marketing Online
+('Free Ticket - Marketing', 0, 18, 100),
+('VIP Exclusive Content - Marketing', 0, 18, 100),
+('VVIP Speaker Access - Marketing', 0, 18, 100),
+('Early Bird Seat - Marketing', 0, 18, 100),
+('Basic Seat - Marketing', 0, 18, 100),
 
--- 19. Khóa học lập trình Java (Base Price: 1,000,000)
-('Full Course - Java', 1000000, 19),
-('VIP Mentor 1-1 - Java', 1500000, 19),
-('VVIP Lifetime Access - Java', 2000000, 19),
-('Early Bird Registration - Java', 800000, 19),
-('Basic Module Access - Java', 700000, 19),
+-- 19. Khóa học lập trình Java
+('Full Course - Java', 1000000, 19, 100),
+('VIP Mentor 1-1 - Java', 1500000, 19, 100),
+('VVIP Lifetime Access - Java', 2000000, 19, 100),
+('Early Bird Registration - Java', 800000, 19, 100),
+('Basic Module Access - Java', 700000, 19, 100),
 
--- 20. Khóa học Photoshop (Base Price: 500,000)
-('Full Course - Photoshop', 500000, 20),
-('VIP Feedback - Photoshop', 750000, 20),
-('VVIP Masterclass - Photoshop', 1000000, 20),
-('Early Bird Registration - Photoshop', 400000, 20),
-('Basic Module Access - Photoshop', 350000, 20),
+-- 20. Khóa học Photoshop
+('Full Course - Photoshop', 500000, 20, 100),
+('VIP Feedback - Photoshop', 750000, 20, 100),
+('VVIP Masterclass - Photoshop', 1000000, 20, 100),
+('Early Bird Registration - Photoshop', 400000, 20, 100),
+('Basic Module Access - Photoshop', 350000, 20, 100),
 
--- 21. Khóa học Illustrator (Base Price: 450,000)
-('Full Course - Illustrator', 450000, 21),
-('VIP Feedback - Illustrator', 675000, 21),
-('VVIP Masterclass - Illustrator', 900000, 21),
-('Early Bird Registration - Illustrator', 360000, 21),
-('Basic Module Access - Illustrator', 315000, 21),
+-- 21. Khóa học Illustrator
+('Full Course - Illustrator', 450000, 21, 100),
+('VIP Feedback - Illustrator', 675000, 21, 100),
+('VVIP Masterclass - Illustrator', 900000, 21, 100),
+('Early Bird Registration - Illustrator', 360000, 21, 100),
+('Basic Module Access - Illustrator', 315000, 21, 100),
 
--- 22. Party Nightlife Hà Nội (Base Price: 300,000)
-('Standard Entry - 1900', 300000, 22),
-('VIP Table - 1900', 450000, 22),
-('VVIP Bottle Service - 1900', 600000, 22),
-('Ladies Night Entry - 1900', 240000, 22),
-('Basic Entry - 1900', 210000, 22),
+-- 22. Party Nightlife Hà Nội
+('Standard Entry - 1900', 300000, 22, 100),
+('VIP Table - 1900', 450000, 22, 100),
+('VVIP Bottle Service - 1900', 600000, 22, 100),
+('Ladies Night Entry - 1900', 240000, 22, 100),
+('Basic Entry - 1900', 210000, 22, 100),
 
--- 23. Party Nightlife TP. HCM (Base Price: 350,000)
-('Standard Entry - Chill', 350000, 23),
-('VIP Table - Chill', 525000, 23),
-('VVIP Rooftop - Chill', 700000, 23),
-('Ladies Night Entry - Chill', 280000, 23),
-('Basic Entry - Chill', 245000, 23),
+-- 23. Party Nightlife TP. HCM
+('Standard Entry - Chill', 350000, 23, 100),
+('VIP Table - Chill', 525000, 23, 100),
+('VVIP Rooftop - Chill', 700000, 23, 100),
+('Ladies Night Entry - Chill', 280000, 23, 100),
+('Basic Entry - Chill', 245000, 23, 100),
 
--- 24. Nightlife EDM Party (Base Price: 400,000)
-('Standard - EDM', 400000, 24),
-('VIP Backstage - EDM', 600000, 24),
-('VVIP Platinum - EDM', 800000, 24),
-('Early Bird - EDM', 320000, 24),
-('Basic Entry - EDM', 280000, 24),
+-- 24. Nightlife EDM Party
+('Standard - EDM', 400000, 24, 100),
+('VIP Backstage - EDM', 600000, 24, 100),
+('VVIP Platinum - EDM', 800000, 24, 100),
+('Early Bird - EDM', 320000, 24, 100),
+('Basic Entry - EDM', 280000, 24, 100),
 
--- 25. Livestream Han Sara Concert (Base Price: 0)
-('Free Access - Livestream Sara', 0, 25),
-('VIP Digital M&G - Livestream Sara', 0, 25),
-('VVIP HD Stream - Livestream Sara', 0, 25),
-('Basic Stream - Livestream Sara', 0, 25),
-('Gift Box Add-on - Livestream Sara', 50000, 25), -- Giá khác 0
+-- 25. Livestream Han Sara Concert
+('Free Access - Livestream Sara', 0, 25, 100),
+('VIP Digital M&G - Livestream Sara', 0, 25, 100),
+('VVIP HD Stream - Livestream Sara', 0, 25, 100),
+('Basic Stream - Livestream Sara', 0, 25, 100),
+('Gift Box Add-on - Livestream Sara', 50000, 25, 100),
 
--- 26. Livestream BTS Fan Meeting (Base Price: 0)
-('Free Access - Livestream BTS', 0, 26),
-('VIP Digital M&G - Livestream BTS', 0, 26),
-('VVIP Exclusive Content - Livestream BTS', 0, 26),
-('Basic Stream - Livestream BTS', 0, 26),
-('ARMY Kit Add-on - Livestream BTS', 70000, 26), -- Giá khác 0
+-- 26. Livestream BTS Fan Meeting
+('Free Access - Livestream BTS', 0, 26, 100),
+('VIP Digital M&G - Livestream BTS', 0, 26, 100),
+('VVIP Exclusive Content - Livestream BTS', 0, 26, 100),
+('Basic Stream - Livestream BTS', 0, 26, 100),
+('ARMY Kit Add-on - Livestream BTS', 70000, 26, 100),
 
--- 27. Livestream BLACKPINK Concert (Base Price: 0)
-('Free Access - Livestream BP', 0, 27),
-('VIP Digital M&G - Livestream BP', 0, 27),
-('VVIP HD Stream - Livestream BP', 0, 27),
-('Basic Stream - Livestream BP', 0, 27),
-('BLINK Kit Add-on - Livestream BP', 60000, 27), -- Giá khác 0
+-- 27. Livestream BLACKPINK Concert
+('Free Access - Livestream BP', 0, 27, 100),
+('VIP Digital M&G - Livestream BP', 0, 27, 100),
+('VVIP HD Stream - Livestream BP', 0, 27, 100),
+('Basic Stream - Livestream BP', 0, 27, 100),
+('BLINK Kit Add-on - Livestream BP', 60000, 27, 100),
 
--- 28. Liveshow Tóc Tiên (Base Price: 700,000)
-('Standard - Tóc Tiên', 700000, 28),
-('VIP Zone - Tóc Tiên', 1050000, 28),
-('VVIP Diamond - Tóc Tiên', 1400000, 28),
-('Early Bird - Tóc Tiên', 560000, 28),
-('Economy - Tóc Tiên', 490000, 28),
+-- 28. Liveshow Tóc Tiên
+('Standard - Tóc Tiên', 700000, 28, 100),
+('VIP Zone - Tóc Tiên', 1050000, 28, 100),
+('VVIP Diamond - Tóc Tiên', 1400000, 28, 100),
+('Early Bird - Tóc Tiên', 560000, 28, 100),
+('Economy - Tóc Tiên', 490000, 28, 100),
 
--- 29. Fan Meeting MIN (Base Price: 500,000)
-('Standard - MIN', 500000, 29),
-('VIP Zone - MIN', 750000, 29),
-('VVIP M&G - MIN', 1000000, 29),
-('Early Bird - MIN', 400000, 29),
-('Economy - MIN', 350000, 29),
+-- 29. Fan Meeting MIN
+('Standard - MIN', 500000, 29, 100),
+('VIP Zone - MIN', 750000, 29, 100),
+('VVIP M&G - MIN', 1000000, 29, 100),
+('Early Bird - MIN', 400000, 29, 100),
+('Economy - MIN', 350000, 29, 100),
 
--- 30. Merchandise MIN (Base Price: 300,000)
-('Standard Pass - MIN Merch', 300000, 30),
-('VIP Fast Pass - MIN Merch', 450000, 30),
-('VVIP Golden Pass - MIN Merch', 600000, 30),
-('Early Access - MIN Merch', 240000, 30),
-('Basic Pass - MIN Merch', 210000, 30),
+-- 30. Merchandise MIN
+('Standard Pass - MIN Merch', 300000, 30, 100),
+('VIP Fast Pass - MIN Merch', 450000, 30, 100),
+('VVIP Golden Pass - MIN Merch', 600000, 30, 100),
+('Early Access - MIN Merch', 240000, 30, 100),
+('Basic Pass - MIN Merch', 210000, 30, 100),
 
--- 31. Sân khấu Nhạc Trẻ (Base Price: 650,000)
-('Standard - Nhạc Trẻ', 650000, 31),
-('VIP Zone - Nhạc Trẻ', 975000, 31),
-('VVIP Backstage - Nhạc Trẻ', 1300000, 31),
-('Early Bird - Nhạc Trẻ', 520000, 31),
-('Economy - Nhạc Trẻ', 455000, 31),
+-- 31. Sân khấu Nhạc Trẻ
+('Standard - Nhạc Trẻ', 650000, 31, 100),
+('VIP Zone - Nhạc Trẻ', 975000, 31, 100),
+('VVIP Backstage - Nhạc Trẻ', 1300000, 31, 100),
+('Early Bird - Nhạc Trẻ', 520000, 31, 100),
+('Economy - Nhạc Trẻ', 455000, 31, 100),
 
--- 32. Giải bóng chuyền mùa đông (Base Price: 150,000)
-('Standard Stand - Volleyball', 150000, 32),
-('VIP Box - Volleyball', 225000, 32),
-('VVIP Lounge - Volleyball', 300000, 32),
-('Early Bird - Volleyball', 120000, 32),
-('Student Stand - Volleyball', 105000, 32),
+-- 32. Giải bóng chuyền mùa đông
+('Standard Stand - Volleyball', 150000, 32, 100),
+('VIP Box - Volleyball', 225000, 32, 100),
+('VVIP Lounge - Volleyball', 300000, 32, 100),
+('Early Bird - Volleyball', 120000, 32, 100),
+('Student Stand - Volleyball', 105000, 32, 100),
 
--- 33. Fan Meeting Mỹ Tâm (Base Price: 900,000)
-('Standard - Mỹ Tâm', 900000, 29), -- ID 29 là Fan Meeting Mỹ Tâm
-('VIP Zone - Mỹ Tâm', 1350000, 29),
-('VVIP M&G - Mỹ Tâm', 1800000, 29),
-('Early Bird - Mỹ Tâm', 720000, 29),
-('Economy - Mỹ Tâm', 630000, 29),
+-- 33. Fan Meeting Mỹ Tâm
+('Standard - Mỹ Tâm', 900000, 29, 100),
+('VIP Zone - Mỹ Tâm', 1350000, 29, 100),
+('VVIP M&G - Mỹ Tâm', 1800000, 29, 100),
+('Early Bird - Mỹ Tâm', 720000, 29, 100),
+('Economy - Mỹ Tâm', 630000, 29, 100),
 
--- 34. Merchandise Mỹ Tâm (Base Price: 350,000)
-('Standard Pass - Mỹ Tâm Merch', 350000, 30), -- ID 30 là Merchandise Mỹ Tâm
-('VIP Fast Pass - Mỹ Tâm Merch', 525000, 30),
-('VVIP Golden Pass - Mỹ Tâm Merch', 700000, 30),
-('Early Access - Mỹ Tâm Merch', 280000, 30),
-('Basic Pass - Mỹ Tâm Merch', 245000, 30),
+-- 34. Merchandise Mỹ Tâm
+('Standard Pass - Mỹ Tâm Merch', 350000, 30, 100),
+('VIP Fast Pass - Mỹ Tâm Merch', 525000, 30, 100),
+('VVIP Golden Pass - Mỹ Tâm Merch', 700000, 30, 100),
+('Early Access - Mỹ Tâm Merch', 280000, 30, 100),
+('Basic Pass - Mỹ Tâm Merch', 245000, 30, 100),
 
--- 35. Sân khấu kịch Lửa (Base Price: 800,000)
-('Standard - Kịch Lửa', 800000, 31), -- ID 31 là Sân khấu kịch Lửa
-('VIP Box - Kịch Lửa', 1200000, 31),
-('VVIP Premium - Kịch Lửa', 1600000, 31),
-('Early Bird - Kịch Lửa', 640000, 31),
-('Economy - Kịch Lửa', 560000, 31),
+-- 35. Sân khấu kịch Lửa
+('Standard - Kịch Lửa', 800000, 31, 100),
+('VIP Box - Kịch Lửa', 1200000, 31, 100),
+('VVIP Premium - Kịch Lửa', 1600000, 31, 100),
+('Early Bird - Kịch Lửa', 640000, 31, 100),
+('Economy - Kịch Lửa', 560000, 31, 100),
 
--- 36. Giải quần vợt TP. HCM (Base Price: 200,000)
-('Standard Stand - Tennis', 200000, 32), -- ID 32 là Giải quần vợt TP. HCM
-('VIP Box - Tennis', 300000, 32),
-('VVIP Courtside - Tennis', 400000, 32),
-('Early Bird - Tennis', 160000, 32),
-('Student Stand - Tennis', 140000, 32),
+-- 36. Giải quần vợt TP. HCM
+('Standard Stand - Tennis', 200000, 32, 100),
+('VIP Box - Tennis', 300000, 32, 100),
+('VVIP Courtside - Tennis', 400000, 32, 100),
+('Early Bird - Tennis', 160000, 32, 100),
+('Student Stand - Tennis', 140000, 32, 100),
 
--- 37. Hội thảo tài chính cá nhân (Base Price: 0)
-('Free Ticket - Finance', 0, 33), -- ID 33 là Hội thảo tài chính cá nhân
-('VIP Q&A - Finance', 0, 33),
-('VVIP Mentor Access - Finance', 0, 33),
-('Early Bird Seat - Finance', 0, 33),
-('Basic Seat - Finance', 0, 33),
+-- 37. Hội thảo tài chính cá nhân
+('Free Ticket - Finance', 0, 33, 100),
+('VIP Q&A - Finance', 0, 33, 100),
+('VVIP Mentor Access - Finance', 0, 33, 100),
+('Early Bird Seat - Finance', 0, 33, 100),
+('Basic Seat - Finance', 0, 33, 100),
 
--- 38. Khóa học Python nâng cao (Base Price: 1,200,000)
-('Full Course - Python', 1200000, 34), -- ID 34 là Khóa học Python nâng cao
-('VIP Mentor 1-1 - Python', 1800000, 34),
-('VVIP Lifetime Access - Python', 2400000, 34),
-('Early Bird Registration - Python', 960000, 34),
-('Basic Module Access - Python', 840000, 34),
+-- 38. Khóa học Python nâng cao
+('Full Course - Python', 1200000, 34, 100),
+('VIP Mentor 1-1 - Python', 1800000, 34, 100),
+('VVIP Lifetime Access - Python', 2400000, 34, 100),
+('Early Bird Registration - Python', 960000, 34, 100),
+('Basic Module Access - Python', 840000, 34, 100),
 
--- 39. Nightlife Jazz Party (Base Price: 400,000)
-('Standard Entry - Jazz', 400000, 35), -- ID 35 là Nightlife Jazz Party
-('VIP Table - Jazz', 600000, 35),
-('VVIP Platinum - Jazz', 800000, 35),
-('Early Bird - Jazz', 320000, 35),
-('Basic Entry - Jazz', 280000, 35),
+-- 39. Nightlife Jazz Party
+('Standard Entry - Jazz', 400000, 35, 100),
+('VIP Table - Jazz', 600000, 35, 100),
+('VVIP Platinum - Jazz', 800000, 35, 100),
+('Early Bird - Jazz', 320000, 35, 100),
+('Basic Entry - Jazz', 280000, 35, 100),
 
--- 40. Livestream K-Drama Fan Meeting (Base Price: 0)
-('Free Access - Livestream K-Drama', 0, 36), -- ID 36 là Livestream K-Drama
-('VIP Digital M&G - Livestream K-Drama', 0, 36),
-('VVIP Exclusive Content - Livestream K-Drama', 0, 36),
-('Basic Stream - Livestream K-Drama', 0, 36),
-('Merch Add-on - Livestream K-Drama', 40000, 36), -- Giá khác 0
+-- 40. Livestream K-Drama Fan Meeting
+('Free Access - Livestream K-Drama', 0, 36, 100),
+('VIP Digital M&G - Livestream K-Drama', 0, 36, 100),
+('VVIP Exclusive Content - Livestream K-Drama', 0, 36, 100),
+('Basic Stream - Livestream K-Drama', 0, 36, 100),
+('Merch Add-on - Livestream K-Drama', 40000, 36, 100),
 
--- 41. Liveshow Ngô Kiến Huy (Base Price: 650,000)
-('Standard - Ngô Kiến Huy', 650000, 37), -- ID 37 là Liveshow Ngô Kiến Huy
-('VIP Zone - Ngô Kiến Huy', 975000, 37),
-('VVIP Diamond - Ngô Kiến Huy', 1300000, 37),
-('Early Bird - Ngô Kiến Huy', 520000, 37),
-('Economy - Ngô Kiến Huy', 455000, 37),
+-- 41. Liveshow Ngô Kiến Huy
+('Standard - Ngô Kiến Huy', 650000, 37, 100),
+('VIP Zone - Ngô Kiến Huy', 975000, 37, 100),
+('VVIP Diamond - Ngô Kiến Huy', 1300000, 37, 100),
+('Early Bird - Ngô Kiến Huy', 520000, 37, 100),
+('Economy - Ngô Kiến Huy', 455000, 37, 100),
 
--- 42. Fan Meeting Erik (Base Price: 500,000)
-('Standard - Erik', 500000, 38), -- ID 38 là Fan Meeting Erik
-('VIP Zone - Erik', 750000, 38),
-('VVIP M&G - Erik', 1000000, 38),
-('Early Bird - Erik', 400000, 38),
-('Economy - Erik', 350000, 38),
+-- 42. Fan Meeting Erik
+('Standard - Erik', 500000, 38, 100),
+('VIP Zone - Erik', 750000, 38, 100),
+('VVIP M&G - Erik', 1000000, 38, 100),
+('Early Bird - Erik', 400000, 38, 100),
+('Economy - Erik', 350000, 38, 100),
 
--- 43. Merchandise Erik (Base Price: 300,000)
-('Standard Pass - Erik Merch', 300000, 39), -- ID 39 là Merchandise Erik
-('VIP Fast Pass - Erik Merch', 450000, 39),
-('VVIP Golden Pass - Erik Merch', 600000, 39),
-('Early Access - Erik Merch', 240000, 39),
-('Basic Pass - Erik Merch', 210000, 39),
+-- 43. Merchandise Erik
+('Standard Pass - Erik Merch', 300000, 39, 100),
+('VIP Fast Pass - Erik Merch', 450000, 39, 100),
+('VVIP Golden Pass - Erik Merch', 600000, 39, 100),
+('Early Access - Erik Merch', 240000, 39, 100),
+('Basic Pass - Erik Merch', 210000, 39, 100),
 
--- 44. Sân khấu Cải Lương (Base Price: 600,000)
-('Standard - Cải Lương', 600000, 40), -- ID 40 là Sân khấu Cải Lương
-('VIP Box - Cải Lương', 900000, 40),
-('VVIP Royal Box - Cải Lương', 1200000, 40),
-('Early Bird - Cải Lương', 480000, 40),
-('Economy - Cải Lương', 420000, 40),
+-- 44. Sân khấu Cải Lương
+('Standard - Cải Lương', 600000, 40, 100),
+('VIP Box - Cải Lương', 900000, 40, 100),
+('VVIP Royal Box - Cải Lương', 1200000, 40, 100),
+('Early Bird - Cải Lương', 480000, 40, 100),
+('Economy - Cải Lương', 420000, 40, 100),
 
--- 45. Giải Vô địch bơi lội (Base Price: 150,000)
-('Standard Stand - Bơi Lội', 150000, 41), -- ID 41 là Giải Vô địch bơi lội
-('VIP Box - Bơi Lội', 225000, 41),
-('VVIP Lounge - Bơi Lội', 300000, 41),
-('Early Bird - Bơi Lội', 120000, 41),
-('Student Stand - Bơi Lội', 105000, 41),
+-- 45. Giải Vô địch bơi lội
+('Standard Stand - Bơi Lội', 150000, 41, 100),
+('VIP Box - Bơi Lội', 225000, 41, 100),
+('VVIP Lounge - Bơi Lội', 300000, 41, 100),
+('Early Bird - Bơi Lội', 120000, 41, 100),
+('Student Stand - Bơi Lội', 105000, 41, 100),
 
--- 46. Hội thảo giáo dục (Base Price: 0)
-('Free Ticket - Education', 0, 42), -- ID 42 là Hội thảo giáo dục
-('VIP Q&A - Education', 0, 42),
-('VVIP Speaker Networking - Education', 0, 42),
-('Early Bird Seat - Education', 0, 42),
-('Basic Seat - Education', 0, 42),
+-- 46. Hội thảo giáo dục
+('Free Ticket - Education', 0, 42, 100),
+('VIP Q&A - Education', 0, 42, 100),
+('VVIP Speaker Networking - Education', 0, 42, 100),
+('Early Bird Seat - Education', 0, 42, 100),
+('Basic Seat - Education', 0, 42, 100),
 
--- 47. Khóa học SEO Marketing (Base Price: 800,000)
-('Full Course - SEO', 800000, 43), -- ID 43 là Khóa học SEO Marketing
-('VIP Mentor 1-1 - SEO', 1200000, 43),
-('VVIP Lifetime Access - SEO', 1600000, 43),
-('Early Bird Registration - SEO', 640000, 43),
-('Basic Module Access - SEO', 560000, 43),
+-- 47. Khóa học SEO Marketing
+('Full Course - SEO', 800000, 43, 100),
+('VIP Mentor 1-1 - SEO', 1200000, 43, 100),
+('VVIP Lifetime Access - SEO', 1600000, 43, 100),
+('Early Bird Registration - SEO', 640000, 43, 100),
+('Basic Module Access - SEO', 560000, 43, 100),
 
--- 48. Nightlife Hip-Hop Party (Base Price: 350,000)
-('Standard Entry - HipHop', 350000, 44), -- ID 44 là Nightlife Hip-Hop Party
-('VIP Table - HipHop', 525000, 44),
-('VVIP Bottle Service - HipHop', 700000, 44),
-('Early Bird - HipHop', 280000, 44),
-('Basic Entry - HipHop', 245000, 44),
+-- 48. Nightlife Hip-Hop Party
+('Standard Entry - HipHop', 350000, 44, 100),
+('VIP Table - HipHop', 525000, 44, 100),
+('VVIP Bottle Service - HipHop', 700000, 44, 100),
+('Early Bird - HipHop', 280000, 44, 100),
+('Basic Entry - HipHop', 245000, 44, 100),
 
--- 49. Livestream Concert Việt Nam (Base Price: 0)
-('Free Access - Livestream V-Pop', 0, 45), -- ID 45 là Livestream Concert Việt Nam
-('VIP Digital M&G - Livestream V-Pop', 0, 45),
-('VVIP Exclusive Content - Livestream V-Pop', 0, 45),
-('Basic Stream - Livestream V-Pop', 0, 45),
-('Merch Add-on - Livestream V-Pop', 30000, 45), -- Giá khác 0
+-- 49. Livestream Concert Việt Nam
+('Free Access - Livestream V-Pop', 0, 45, 100),
+('VIP Digital M&G - Livestream V-Pop', 0, 45, 100),
+('VVIP Exclusive Content - Livestream V-Pop', 0, 45, 100),
+('Basic Stream - Livestream V-Pop', 0, 45, 100),
+('Merch Add-on - Livestream V-Pop', 30000, 45, 100),
 
--- 50. Liveshow Tóc Tiên (Base Price: 700,000)
-('Standard - Tóc Tiên', 700000, 46), -- ID 46 là Liveshow Tóc Tiên
-('VIP Zone - Tóc Tiên', 1050000, 46),
-('VVIP Diamond - Tóc Tiên', 1400000, 46),
-('Early Bird - Tóc Tiên', 560000, 46),
-('Economy - Tóc Tiên', 490000, 46),
+-- 50. Liveshow Tóc Tiên
+('Standard - Tóc Tiên', 700000, 46, 100),
+('VIP Zone - Tóc Tiên', 1050000, 46, 100),
+('VVIP Diamond - Tóc Tiên', 1400000, 46, 100),
+('Early Bird - Tóc Tiên', 560000, 46, 100),
+('Economy - Tóc Tiên', 490000, 46, 100),
 
--- 51. Fan Meeting MIN (Base Price: 500,000)
-('Standard - MIN', 500000, 47), -- ID 47 là Fan Meeting MIN
-('VIP Zone - MIN', 750000, 47),
-('VVIP M&G - MIN', 1000000, 47),
-('Early Bird - MIN', 400000, 47),
-('Economy - MIN', 350000, 47),
+-- 51. Fan Meeting MIN
+('Standard - MIN', 500000, 47, 100),
+('VIP Zone - MIN', 750000, 47, 100),
+('VVIP M&G - MIN', 1000000, 47, 100),
+('Early Bird - MIN', 400000, 47, 100),
+('Economy - MIN', 350000, 47, 100),
 
--- 52. Merchandise MIN (Base Price: 300,000)
-('Standard Pass - MIN Merch', 300000, 48), -- ID 48 là Merchandise MIN
-('VIP Fast Pass - MIN Merch', 450000, 48),
-('VVIP Golden Pass - MIN Merch', 600000, 48),
-('Early Access - MIN Merch', 240000, 48),
-('Basic Pass - MIN Merch', 210000, 48),
+-- 52. Merchandise MIN
+('Standard Pass - MIN Merch', 300000, 48, 100),
+('VIP Fast Pass - MIN Merch', 450000, 48, 100),
+('VVIP Golden Pass - MIN Merch', 600000, 48, 100),
+('Early Access - MIN Merch', 240000, 48, 100),
+('Basic Pass - MIN Merch', 210000, 48, 100),
 
--- 53. Sân khấu Nhạc Trẻ (Base Price: 650,000)
-('Standard - Nhạc Trẻ', 650000, 49), -- ID 49 là Sân khấu Nhạc Trẻ
-('VIP Zone - Nhạc Trẻ', 975000, 49),
-('VVIP Backstage - Nhạc Trẻ', 1300000, 49),
-('Early Bird - Nhạc Trẻ', 520000, 49),
-('Economy - Nhạc Trẻ', 455000, 49),
+-- 53. Sân khấu Nhạc Trẻ
+('Standard - Nhạc Trẻ', 650000, 49, 100),
+('VIP Zone - Nhạc Trẻ', 975000, 49, 100),
+('VVIP Backstage - Nhạc Trẻ', 1300000, 49, 100),
+('Early Bird - Nhạc Trẻ', 520000, 49, 100),
+('Economy - Nhạc Trẻ', 455000, 49, 100),
 
--- 54. Giải bóng chuyền mùa đông (Base Price: 150,000)
-('Standard Stand - Volleyball', 150000, 50), -- ID 50 là Giải bóng chuyền mùa đông
-('VIP Box - Volleyball', 225000, 50),
-('VVIP Lounge - Volleyball', 300000, 50),
-('Early Bird - Volleyball', 120000, 50),
-('Student Stand - Volleyball', 105000, 50);
+-- 54. Giải bóng chuyền mùa đông
+('Standard Stand - Volleyball', 150000, 50, 100),
+('VIP Box - Volleyball', 225000, 50, 100),
+('VVIP Lounge - Volleyball', 300000, 50, 100),
+('Early Bird - Volleyball', 120000, 50, 100),
+('Student Stand - Volleyball', 105000, 50, 100);
 INSERT INTO `voucher` (name, discount_percentage, start_date, end_date, status, apply_to_all_events)
 VALUES
     ('Voucher Giảm 10%', 10, '2025-11-01', '2025-12-31', 1, TRUE),
     ('Voucher Black Friday', 20, '2025-11-20', '2025-11-30', 1, FALSE),
     ('Voucher Không Hoạt Động', 5, '2025-10-01', '2025-10-31', 0, TRUE);
+
+
+
+INSERT INTO event_status (event_id, total_ticket_purchased, total_ticket_entered, total_ticket_deleted, revenue) VALUES
+                                                                                                                     (1, 480, 450, 5, 576000000),
+                                                                                                                     (2, 320, 300, 2, 256000000),
+                                                                                                                     (3, 400, 380, 10, 400000000),
+                                                                                                                     (4, 250, 240, 5, 125000000),
+                                                                                                                     (5, 600, 580, 0, 600000000),
+                                                                                                                     (6, 500, 495, 0, 475000000),
+                                                                                                                     (7, 150, 150, 2, 45000000),
+                                                                                                                     (8, 250, 250, 0, 100000000),
+                                                                                                                     (9, 180, 180, 0, 63000000),
+                                                                                                                     (10, 280, 260, 8, 252000000),
+                                                                                                                     (11, 120, 110, 3, 24000000),
+                                                                                                                     (12, 200, 190, 5, 170000000),
+                                                                                                                     (13, 800, 750, 20, 120000000),
+                                                                                                                     (14, 5000, 4500, 100, 1000000000),
+                                                                                                                     (15, 600, 550, 15, 72000000),
+                                                                                                                     (16, 180, 150, 10, 0),
+                                                                                                                     (17, 140, 130, 5, 0),
+                                                                                                                     (18, 170, 160, 8, 0),
+                                                                                                                     (19, 45, 45, 1, 45000000),
+                                                                                                                     (20, 35, 35, 0, 17500000),
+                                                                                                                     (21, 30, 28, 2, 13500000),
+                                                                                                                     (22, 180, 160, 10, 54000000),
+                                                                                                                     (23, 220, 200, 12, 77000000),
+                                                                                                                     (24, 280, 250, 15, 112000000),
+                                                                                                                     (25, 5000, 4200, 0, 0),
+                                                                                                                     (26, 9500, 8000, 0, 0),
+                                                                                                                     (27, 9800, 9000, 0, 0),
+                                                                                                                     (28, 350, 330, 5, 245000000),
+                                                                                                                     (29, 480, 470, 2, 432000000),
+                                                                                                                     (30, 200, 200, 0, 70000000),
+                                                                                                                     (31, 250, 240, 5, 200000000),
+                                                                                                                     (32, 300, 280, 10, 60000000),
+                                                                                                                     (33, 190, 170, 5, 0),
+                                                                                                                     (34, 25, 25, 0, 30000000),
+                                                                                                                     (35, 120, 100, 5, 48000000),
+                                                                                                                     (36, 3000, 2500, 0, 0),
+                                                                                                                     (37, 270, 250, 8, 175500000),
+                                                                                                                     (38, 230, 220, 5, 115000000),
+                                                                                                                     (39, 150, 150, 0, 45000000),
+                                                                                                                     (40, 160, 150, 2, 96000000),
+                                                                                                                     (41, 200, 180, 5, 30000000),
+                                                                                                                     (42, 100, 80, 10, 0),
+                                                                                                                     (43, 30, 30, 1, 24000000),
+                                                                                                                     (44, 180, 160, 10, 63000000),
+                                                                                                                     (45, 4000, 3500, 0, 0),
+                                                                                                                     (46, 300, 280, 10, 210000000),
+                                                                                                                     (47, 280, 270, 5, 140000000),
+                                                                                                                     (48, 190, 190, 0, 57000000),
+                                                                                                                     (49, 220, 200, 5, 143000000),
+                                                                                                                     (50, 300, 280, 10, 45000000);
