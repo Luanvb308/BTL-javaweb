@@ -1,20 +1,25 @@
-# Thư mục build của Maven
-/target/
+# Tomcat
+tomcat/
+logs/
+temp/
+work/
 
-# Log files
-*.log
-*.log.*
-
-# IDE files (IntelliJ)
+# IntelliJ
 .idea/
 *.iml
-*.iws
+out/
 
-# IDE files (Eclipse)
-.classpath
+# Eclipse
 .project
+.classpath
 .settings/
 
-# OS files (macOS/Windows)
+# Build
+target/
+build/
+
+# Mac
 .DS_Store
-Thumbs.db
+
+# Others
+*.log
